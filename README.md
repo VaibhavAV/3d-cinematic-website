@@ -1,4 +1,4 @@
-# 🌌 Root Galaxy — Cinematic Digital Agency Website
+<!-- # 🌌 Root Galaxy — Cinematic Digital Agency Website
 
 A modern, responsive digital agency website combining cosmic aesthetics, premium design and lightweight cinematic animations.
 
@@ -76,4 +76,16 @@ Developed by [VaibhavAV](https://github.com/VaibhavAV).
 
 ---
 
-**Rooted in Technology. Built for the Future.**
+**Rooted in Technology. Built for the Future.** -->
+
+# 🌌 Root Galaxy
+
+A premium digital agency website featuring cinematic animations, modern design and immersive visual experiences.
+
+**Status:** Version 2 — Under Development
+
+## Copyright
+
+All rights reserved.
+
+Unauthorized copying, modification, redistribution or commercial use is prohibited.
