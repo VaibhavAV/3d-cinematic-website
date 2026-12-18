@@ -1,23 +1,57 @@
 .about {
   --about-nav: 8.125rem;
+  --orbit-guide: #667b9e;
+  --orbit-cyan: #72d7ec;
+  --orbit-blue: #8086f5;
+  --orbit-violet: #b891ff;
+  --orbit-halo: #458aff;
+  --orbit-halo-edge: #423db1;
+  --orbit-marker: #c2f4ff;
+  --orbit-marker-glow: #7cdaff;
   scroll-margin-top: var(--about-nav);
   padding: clamp(2rem, 5vh, 4rem) clamp(1.25rem, 5vw, 5rem);
   border-top: 1px solid var(--cosmic-border);
   background: var(--galaxy-dark);
   color: var(--cosmic-fg);
 }
+[data-theme="light"] .about {
+  --orbit-guide: #7188a5;
+  --orbit-cyan: #237d98;
+  --orbit-blue: #5665b5;
+  --orbit-violet: #7953b0;
+  --orbit-halo: #86b5eb;
+  --orbit-halo-edge: #a7a0df;
+  --orbit-marker: #267eaa;
+  --orbit-marker-glow: #508fc6;
+}
 .about:focus-visible { outline: 2px solid var(--cosmic-primary); outline-offset: -3px; }
 .about-heading { text-align: center; margin-inline: auto; max-width: 52rem; }
 .about-eyebrow { font: 600 .7rem/1.4 var(--font-body); letter-spacing: .23em; color: #9adce2; }
-.about-heading h2 { margin: .55rem 0; font: 550 clamp(2.25rem, 3.5vw, 3.5rem)/1.07 var(--font-display); letter-spacing: -.055em; text-wrap: balance; }
+.about-heading h2 { margin: .55rem 0; font: 600 var(--type-section)/1.07 var(--font-display); letter-spacing: -.055em; text-wrap: balance; }
 .about-heading > p:last-child, .about-values dd { color: #bac2d4; }
-.about-body { display: grid; align-items: center; gap: 1rem; max-width: 67rem; margin: clamp(1.4rem, 4vh, 3rem) auto 0; }
-.about-core { display: block; width: 100%; height: auto; max-width: 31rem; margin: auto; }
-.about-values > div { position: relative; border-top: 1px solid var(--cosmic-border); padding: .85rem 0 .85rem 1.4rem; }
-.about-values > div::before { content: ''; position: absolute; left: 0; top: 1.5rem; width: .32rem; height: .32rem; background: #8bd7ef; transform: rotate(45deg); }
-.about-values > div:nth-child(even)::before { background: #a89ae9; }
-.about-values dt { font: 550 clamp(1.16rem, 1.6vw, 1.45rem)/1.2 var(--font-display); letter-spacing: -.035em; }
-.about-values dd { margin-top: .28rem; font-size: .9375rem; }
+.about-body { display: grid; align-items: center; gap: 1.5rem; max-width: 74rem; margin: clamp(1.5rem, 5vh, 3.5rem) auto 0; }
+.about-core { display: block; width: 100%; height: auto; max-width: 36rem; margin: auto; }
+.about-heading > p:last-child { max-width: 58ch; margin: .85rem auto 0; line-height: 1.65; }
+.about-values { border-bottom: 1px solid var(--border-subtle); }
+.about-values > div {
+  position: relative;
+  border-top: 1px solid var(--border-subtle);
+  padding: clamp(1rem, 2.2vh, 1.35rem) 0 clamp(1rem, 2.2vh, 1.35rem) 1.75rem;
+}
+.about-values > div::before {
+  content: '';
+  position: absolute;
+  left: .2rem;
+  top: calc(clamp(1rem, 2.2vh, 1.35rem) + .5rem);
+  width: .4rem;
+  height: .4rem;
+  border: 1px solid var(--orbit-cyan);
+  transform: rotate(45deg);
+  box-shadow: 0 0 9px color-mix(in srgb, var(--orbit-cyan) 30%, transparent);
+}
+.about-values > div:nth-child(even)::before { border-color: var(--orbit-violet); }
+.about-values dt { font: 600 var(--type-card)/1.2 var(--font-display); letter-spacing: -.035em; }
+.about-values dd { margin-top: .4rem; font-size: .9375rem; line-height: 1.6; }
 @media (min-width: 640px) { .about { --about-nav: 5.5625rem; } }
 @media (min-width: 768px) {
   .about { min-height: calc(100svh - var(--about-nav)); display: grid; align-content: center; }
@@ -27,7 +61,13 @@
 @media (prefers-reduced-motion: no-preference) {
   .about-orbit { transform-box: fill-box; transform-origin: center; animation: about-revolve 64s linear infinite paused; }
   .about[data-active="true"] .about-orbit { animation-play-state: running; }
-  .about[data-entered="true"] .about-body { animation: about-enter .6s ease-out; }
+  .about[data-entered="true"] .about-halo { animation: about-glow var(--motion-reveal) var(--ease-out) both; }
+  .about[data-entered="true"] .about-sphere { animation: about-core-arrive var(--motion-reveal) var(--ease-out) both; }
+  .about[data-entered="true"] .about-ring { animation: about-ring-trace var(--motion-reveal) var(--ease-out) var(--motion-stagger) backwards; }
+  .about[data-entered="true"] .about-core > g:nth-of-type(3) .about-ring { animation-delay: calc(2 * var(--motion-stagger)); }
+  .about[data-entered="true"] .about-core > g:nth-of-type(4) .about-ring { animation-delay: calc(3 * var(--motion-stagger)); }
+  @keyframes about-glow { from { opacity: .65; } }
+  @keyframes about-core-arrive { from { opacity: .9; transform: scale(.94); } }
+  @keyframes about-ring-trace { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
   @keyframes about-revolve { to { transform: rotate(1turn); } }
-  @keyframes about-enter { from { opacity: .55; transform: translateY(10px); } }
 }

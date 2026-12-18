@@ -1,0 +1,52 @@
+.floating-nav {
+  position: fixed; z-index: 50; inset: 12px 12px auto;
+  pointer-events: none;
+}
+.floating-nav-inner {
+  pointer-events: auto; margin-inline: auto; max-width: 76rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 18px; border: 1px solid var(--nav-border); border-radius: 24px;
+  background: var(--nav-glass); backdrop-filter: blur(12px);
+  box-shadow: var(--nav-shadow);
+  transition: padding var(--motion-normal) var(--ease-out), max-width var(--motion-normal) var(--ease-out), background-color var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out);
+}
+.floating-nav[data-compact="true"] .floating-nav-inner { max-width: 70rem; padding-block: 6px; }
+.nav-brand { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; color: var(--text-primary); font: 700 1.2rem/1 var(--font-display); letter-spacing: -.045em; }
+.nav-mark { display: grid; place-items: center; flex: 0 0 36px; width: 36px; height: 36px; border-radius: 9px; background: var(--action-primary); color: var(--on-action); }
+.nav-links { display: flex; align-items: center; gap: clamp(12px, 2.2vw, 30px); }
+.nav-links a, #mobile-nav a { color: var(--nav-text); font-weight: 550; font-size: .9rem; }
+.nav-links a { padding-block: .55rem; position: relative; }
+.nav-links a[aria-current="location"], #mobile-nav a[aria-current="location"], .nav-links a:hover, #mobile-nav a:hover { color: var(--action-text); }
+.nav-links a[aria-current="location"]::after { content: ''; position: absolute; left: 25%; right: 25%; height: 2px; bottom: 3px; border-radius: 2px; background: var(--action-text); }
+.nav-actions { display: flex; align-items: center; gap: 8px; }
+.nav-theme, .nav-menu-button, .nav-close { display: grid; place-items: center; position: relative; flex-shrink: 0; width: 36px; height: 36px; border: 1px solid var(--nav-border); border-radius: 50%; color: var(--text-primary); }
+.nav-theme svg { position: absolute; transition: transform var(--motion-normal) var(--ease-out), opacity var(--motion-fast) var(--ease-out); }
+.nav-moon, [data-theme="light"] .nav-sun { opacity: 0; transform: rotate(-70deg) scale(.5); }
+[data-theme="light"] .nav-moon { opacity: 1; transform: none; }
+.nav-quote { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; min-height: 36px; border-radius: 99px; padding: 0 15px; color: var(--on-action); background: var(--action-primary); font-size: .8rem; font-weight: 650; }
+.nav-quote:hover { opacity: .87; }
+.nav-theme:hover, .nav-menu-button:hover, .nav-close:hover { background: var(--nav-hover); }
+.nav-menu-button { display: none; }
+.floating-nav :is(a,button):focus-visible { outline: 2px solid var(--action-text); outline-offset: 3px; }
+.nav-dialog { pointer-events: auto; position: fixed; inset: 0; margin: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; overflow-y: auto; border: 0; background: var(--surface-page); color: var(--text-primary); }
+.nav-dialog::backdrop { background: #050513b3; }
+.nav-dialog-content { display: flex; flex-direction: column; align-items: center; gap: 32px; padding: 84px 24px 32px; }
+.nav-close { position: absolute; top: 20px; right: 20px; }
+#mobile-nav { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+#mobile-nav a { font-size: 1.5rem; }
+@media (max-width: 767px) {
+  .floating-nav { inset: 8px 8px auto; }
+  .floating-nav-inner { padding: 8px 10px; border-radius: 18px; gap: 6px; }
+  .nav-links { display: none; }
+  .nav-menu-button { display: grid; }
+  .nav-brand { font-size: clamp(.76rem, 3vw, 1rem); gap: 5px; }
+  .nav-mark { width: 30px; height: 30px; flex-basis: 30px; }
+  .nav-actions { gap: 5px; }
+  .nav-theme, .nav-menu-button { width: 32px; height: 32px; }
+  .nav-quote { min-height: 32px; padding-inline: 9px; font-size: .72rem; }
+}
+@media (prefers-reduced-motion: reduce) { .floating-nav *, .floating-nav-inner { transition: none !important; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-links a, #mobile-nav a, .nav-quote, .nav-theme, .nav-menu-button, .nav-close { transition: color var(--motion-fast) var(--ease-out), background-color var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out), opacity var(--motion-fast) var(--ease-out), scale var(--motion-fast) var(--ease-out); }
+}

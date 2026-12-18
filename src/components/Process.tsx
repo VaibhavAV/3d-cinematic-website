@@ -22,13 +22,15 @@ export function Process() {
   useEffect(() => {
     const list = journey.current
     if (!list || !('IntersectionObserver' in window)) return
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        list.dataset.entered = 'true'
-        observer.disconnect()
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.setAttribute('data-entered', 'true')
+          observer.unobserve(entry.target)
+        }
       }
     }, { threshold: .1 })
-    observer.observe(list)
+    for (const stage of list.children) observer.observe(stage)
     return () => observer.disconnect()
   }, [])
 

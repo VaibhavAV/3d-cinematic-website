@@ -1,4 +1,4 @@
-﻿.faq {
+.faq {
   --faq-nav: 8.125rem;
   padding: clamp(2rem, 4vh, 3.5rem) clamp(1rem, 5vw, 4rem);
   scroll-margin-top: var(--faq-nav);
@@ -7,33 +7,42 @@
 }
 .faq-header { text-align: center; margin: 0 auto clamp(1.25rem, 3vh, 2rem); }
 .faq-eyebrow { color: #9adce2; font: 600 .7rem/1.4 var(--font-body); letter-spacing: .23em; }
-.faq-header h2 { margin: .55rem 0; font: 550 clamp(2.25rem, 3.5vw, 3.5rem)/1.07 var(--font-display); letter-spacing: -.055em; }
+.faq-header h2 { margin: .55rem 0; font: 600 var(--type-section)/1.07 var(--font-display); letter-spacing: -.055em; }
 .faq-header > p:last-child, .faq-answer p, .faq-contact { color: #bac2d4; }
-.faq-list { width: 100%; max-width: 55rem; margin-inline: auto; border-top: 1px solid var(--cosmic-border); }
-.faq-item { border-bottom: 1px solid var(--cosmic-border); border-inline: 2px solid transparent; }
-.faq-item[data-open="true"] { border-left-color: #8bd7ef; background: linear-gradient(105deg, #132638, #141329 75%); }
+.faq-list { width: 100%; max-width: 55rem; margin-inline: auto; display: grid; gap: .55rem; }
+.faq-item {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  overflow: hidden;
+}
+.faq-item[data-open="true"] { border-color: #527d98; background: linear-gradient(105deg, #132638, #141329 75%); }
 .faq-item button {
   display: grid; grid-template-columns: 2rem minmax(0, 1fr) 1.75rem; gap: .85rem; align-items: center;
-  width: 100%; padding: .8rem clamp(.75rem, 2vw, 1.5rem); min-height: 3.25rem;
-  text-align: left; font: 550 clamp(1rem, 1.4vw, 1.125rem)/1.35 var(--font-display);
+  width: 100%; padding: .9rem clamp(.75rem, 2vw, 1.5rem); min-height: 3.5rem;
+  text-align: left; font: 600 clamp(1rem, 1.4vw, 1.125rem)/1.35 var(--font-display);
 }
 .faq-item button:hover, .faq-item[data-open="true"] button { color: #c4f1ff; }
 .faq-item button:focus-visible { outline: 2px solid #9adce2; outline-offset: -3px; }
 .faq-number { font: .75rem/1 monospace; letter-spacing: .1em; color: #9ac8e3; }
-.faq-indicator { position: relative; width: 1.75rem; height: 1.75rem; border: 1px solid #41435f; border-radius: 50%; color: #b4b0f6; }
+.faq-indicator { position: relative; width: 1.75rem; height: 1.75rem; border: 1px solid var(--border-subtle); border-radius: 50%; color: #b4b0f6; }
 .faq-indicator::before, .faq-indicator::after { content: ''; position: absolute; top: 50%; left: 50%; width: .65rem; height: 1px; background: currentColor; transform: translate(-50%, -50%); }
 .faq-indicator::after { transform: translate(-50%, -50%) rotate(90deg); }
+.faq-item[data-open="true"] .faq-indicator { border-color: currentColor; background: color-mix(in srgb, currentColor 9%, transparent); }
 .faq-item[data-open="true"] .faq-indicator::after { transform: translate(-50%, -50%) rotate(0); }
 .faq-answer { display: grid; grid-template-rows: 0fr; opacity: 0; }
 .faq-item[data-open="true"] .faq-answer { grid-template-rows: 1fr; opacity: 1; }
 .faq-answer-inner { overflow: hidden; min-height: 0; }
-.faq-answer p { padding: 0 clamp(.75rem, 2vw, 1.5rem) 1rem calc(clamp(.75rem, 2vw, 1.5rem) + 2.85rem); font-size: .9375rem; line-height: 1.6; }
+.faq-answer p { padding: 0 clamp(.75rem, 2vw, 1.5rem) 1rem calc(clamp(.75rem, 2vw, 1.5rem) + 2.85rem); font-size: .9375rem; line-height: 1.65; }
 .faq-contact { margin-top: 1.35rem; text-align: center; font-size: .9375rem; }
-.faq-contact span { color: #a2e2ed; }
+.faq-contact a:hover { color: var(--action-primary); }
 @media (min-width: 640px) { .faq { --faq-nav: 5.5625rem; } }
 @media (min-width: 1024px) { .faq { --faq-nav: 6.5625rem; min-height: calc(100svh - var(--faq-nav)); display: grid; align-content: center; } }
 @media (prefers-reduced-motion: no-preference) {
-  .faq-answer { transition: grid-template-rows .25s ease, opacity .2s ease; }
-  .faq-item button { transition: color .2s ease; }
-  .faq-indicator::after { transition: transform .25s ease; }
+  .faq-answer { transition: grid-template-rows var(--motion-expand) var(--ease-out), opacity var(--motion-fast) var(--ease-out); }
+  .faq-item { transition: border-color var(--motion-fast) var(--ease-out), background-color var(--motion-fast) var(--ease-out); }
+  .faq-item button { transition: color var(--motion-fast) var(--ease-out); }
+  .faq-indicator { transition: background-color var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out), scale var(--motion-fast) var(--ease-out); }
+  .faq-item button:active .faq-indicator { scale: .94; }
+  .faq-indicator::after { transition: transform var(--motion-normal) var(--ease-out); }
 }

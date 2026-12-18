@@ -4,6 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Root Galaxy - Premium 3D Web Experience</title>
+    <script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('root-galaxy-theme') === 'light' ? 'light' : 'dark'
+      } catch {
+        document.documentElement.dataset.theme = 'dark'
+      }
+    </script>
     <link rel="stylesheet" href="/src/index.css" />
   </head>
   <body>
