@@ -1,0 +1,305 @@
+/* src/index.css - Global styles and CSS design tokens for Root Galaxy dark cosmic theme */
+
+/* Tailwind CSS directives (must be first) */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS Variables - Design Tokens */
+:root {
+  --cosmic-bg: #0a0a1e;
+  --cosmic-fg: #e8e8f0;
+  --cosmic-card: #1a1a30;
+  --cosmic-border: #2a2a45;
+  --cosmic-primary: #00d4aa;
+  --cosmic-secondary: #6366f1;
+  --cosmic-muted: #71719a;
+  --cosmic-accent: #ff6b6b;
+
+  --galaxy-dark: #050513;
+  --galaxy-deeper: #02020c;
+  --galaxy-star: #f5f5f5;
+  --galaxy-nebula: #1e2a47;
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.6);
+  --shadow-inset: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  * {
+    animation-duration: 0ms !important;
+    transition-duration: 0ms !important;
+  }
+}
+
+/* Base styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--cosmic-bg);
+  color: var(--cosmic-fg);
+  line-height: 1.6;
+}
+
+/* Cosmic gradients */
+.glass {
+  background: rgba(26, 26, 48, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--cosmic-border);
+}
+
+.bg-gradient-radial {
+  background: radial-gradient(ellipse, #1a1a30 0%, #0a0a1e 100%);
+}
+
+.bg-gradient-conic {
+  background: conic-gradient(from 180deg, #0a0a1e, #1a1a30, #0a0a1e);
+}
+
+.hero {
+  --nav-height: 105px;
+  position: relative;
+  padding-top: var(--nav-height);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 20% 35%, #101431, transparent 60%), var(--galaxy-dark);
+}
+
+.hero-grid {
+  min-height: calc(100svh - var(--nav-height));
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  padding-block: 1rem;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: clamp(14px, 2.6svh, 28px);
+}
+
+.hero-copy h1 {
+  font-size: clamp(2.5rem, 5.25vw, 4.25rem);
+  line-height: 1.04;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+.hero-copy h1 span { color: #9eeaff; }
+.hero-actions { flex-wrap: wrap; }
+.hero-sky {
+  position: relative;
+  height: min(76svh, 55vw, 740px);
+  background: radial-gradient(ellipse, #094d854d, transparent 65%),
+              radial-gradient(ellipse at 60% 55%, #6224cb35, transparent 60%);
+}
+
+.hero-sky img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 112%;
+  left: -6%;
+  max-width: none;
+  height: 118%;
+  top: -9%;
+  object-fit: contain;
+}
+
+.hero-cue { position: absolute; bottom: 12px; left: 49%; color: #a3add4; }
+
+@keyframes galaxy-turn { to { transform: rotate(360deg); } }
+@keyframes galaxy-drift { to { translate: 0 -6px; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-sky img {
+    animation: galaxy-turn 240s linear infinite, galaxy-drift 7s ease-in-out infinite alternate;
+  }
+}
+
+@media (max-width: 1023px) {
+  .hero { --nav-height: 89px; }
+}
+
+@media (max-width: 900px) {
+  .hero-actions a { padding-inline: 12px; font-size: 13px; }
+}
+
+@media (max-width: 768px) {
+  .hero-grid { grid-template-columns: 100%; grid-template-rows: auto 1fr; }
+  .hero-copy { gap: 14px; }
+  .hero-copy h1 { font-size: clamp(1.75rem, 8vw, 3rem); }
+  .hero-sky { height: 100%; min-height: 145px; }
+  .hero-cue { display: none; }
+}
+
+@media (max-width: 639px) {
+  .hero { --nav-height: 129px; }
+  .hero-copy > p:first-child { font-size: 10px; }
+  .hero-copy > p:last-of-type { font-size: 15px; }
+}
+
+@media (max-width: 360px) {
+  .hero-grid { padding-inline: 14px; }
+  .hero-actions { gap: 6px; }
+  .hero-actions a { padding-inline: 9px; }
+}
+
+@media (max-height: 650px) {
+  .hero-copy { gap: 10px; }
+  .hero-copy h1 { font-size: clamp(1.6rem, 6svh, 2.4rem); }
+  .hero-cue { display: none; }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cosmic-card);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cosmic-muted);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cosmic-primary);
+}
+
+/* Focus states */
+:focus-visible {
+  outline: 2px solid var(--cosmic-primary);
+  outline-offset: 2px;
+}
+
+/* Animated background grid */
+.background-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--cosmic-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cosmic-border) 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: 0.1;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .background-grid {
+    animation: none;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.8; }
+}
+
+/* Entrance animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Reduced motion for animations */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-pulse-subtle,
+  .animate-slide-up,
+  .animate-fade-in,
+  .animate-scale-in {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Reduced motion animation classes */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 4s ease-in-out infinite;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Stagger children */
+.stagger > * {
+  animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.stagger > *:nth-child(1) { animation-delay: 0s; }
+.stagger > *:nth-child(2) { animation-delay: 0.1s; }
+.stagger > *:nth-child(3) { animation-delay: 0.2s; }
+.stagger > *:nth-child(4) { animation-delay: 0.3s; }
+.stagger > *:nth-child(5) { animation-delay: 0.4s; }
+.stagger > *:nth-child(6) { animation-delay: 0.5s; }
+.stagger > *:nth-child(7) { animation-delay: 0.6s; }
+.stagger > *:nth-child(8) { animation-delay: 0.7s; }
+.stagger > *:nth-child(9) { animation-delay: 0.8s; }
+.stagger > *:nth-child(10) { animation-delay: 0.9s; }

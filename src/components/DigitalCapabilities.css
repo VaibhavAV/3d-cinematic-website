@@ -1,0 +1,25 @@
+.capabilities {
+  overflow: hidden;
+  padding: 1.4rem 0 2rem;
+  background: var(--galaxy-dark);
+  border-block: 1px solid var(--cosmic-border);
+}
+.capabilities header { position: relative; margin: 0 auto 1.25rem; max-width: 80rem; padding: .65rem 3rem; }
+.capabilities h2 { text-align: center; font-size: .65rem; font-weight: 600; letter-spacing: .2em; color: #a6bfd2; }
+.capabilities button { position: absolute; right: .6rem; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border: 1px solid var(--cosmic-border); border-radius: 50%; }
+.capabilities button:hover { color: var(--cosmic-primary); }
+.cap-window { overflow: hidden; mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent); }
+.cap-track { display: flex; width: max-content; animation: capabilities-scroll 44s linear infinite; }
+.cap-track ul { display: flex; justify-content: space-around; min-width: 50vw; }
+.cap-track li { display: flex; align-items: center; white-space: nowrap; font: 500 clamp(1.5rem, 2.4vw, 2.6rem)/1.3 var(--font-display); letter-spacing: -.035em; }
+.cap-track i { margin-inline: clamp(1.5rem, 3vw, 4rem); color: #80d7df; font: normal .95rem/1 serif; }
+.cap-track li:nth-child(even) i { color: #aa95df; }
+@keyframes capabilities-scroll { to { transform: translateX(-25%); } }
+.cap-track[data-resting="true"] { animation-play-state: paused; }
+@media (hover: hover) { .cap-window:hover .cap-track { animation-play-state: paused; } }
+@media (prefers-reduced-motion: reduce) {
+  .cap-track { width: auto; animation: none; }
+  .cap-window { mask-image: none; }
+  .cap-track ul { width: 100%; flex-wrap: wrap; justify-content: center; gap: .75rem 2rem; padding-inline: 1rem; }
+  .cap-track ul[aria-hidden], .capabilities button, .cap-track i { display: none; }
+}

@@ -1,0 +1,33 @@
+.about {
+  --about-nav: 8.125rem;
+  scroll-margin-top: var(--about-nav);
+  padding: clamp(2rem, 5vh, 4rem) clamp(1.25rem, 5vw, 5rem);
+  border-top: 1px solid var(--cosmic-border);
+  background: var(--galaxy-dark);
+  color: var(--cosmic-fg);
+}
+.about:focus-visible { outline: 2px solid var(--cosmic-primary); outline-offset: -3px; }
+.about-heading { text-align: center; margin-inline: auto; max-width: 52rem; }
+.about-eyebrow { font: 600 .7rem/1.4 var(--font-body); letter-spacing: .23em; color: #9adce2; }
+.about-heading h2 { margin: .55rem 0; font: 550 clamp(2.25rem, 3.5vw, 3.5rem)/1.07 var(--font-display); letter-spacing: -.055em; text-wrap: balance; }
+.about-heading > p:last-child, .about-values dd { color: #bac2d4; }
+.about-body { display: grid; align-items: center; gap: 1rem; max-width: 67rem; margin: clamp(1.4rem, 4vh, 3rem) auto 0; }
+.about-core { display: block; width: 100%; height: auto; max-width: 31rem; margin: auto; }
+.about-values > div { position: relative; border-top: 1px solid var(--cosmic-border); padding: .85rem 0 .85rem 1.4rem; }
+.about-values > div::before { content: ''; position: absolute; left: 0; top: 1.5rem; width: .32rem; height: .32rem; background: #8bd7ef; transform: rotate(45deg); }
+.about-values > div:nth-child(even)::before { background: #a89ae9; }
+.about-values dt { font: 550 clamp(1.16rem, 1.6vw, 1.45rem)/1.2 var(--font-display); letter-spacing: -.035em; }
+.about-values dd { margin-top: .28rem; font-size: .9375rem; }
+@media (min-width: 640px) { .about { --about-nav: 5.5625rem; } }
+@media (min-width: 768px) {
+  .about { min-height: calc(100svh - var(--about-nav)); display: grid; align-content: center; }
+  .about-body { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 6vw, 6rem); }
+}
+@media (min-width: 1024px) { .about { --about-nav: 6.5625rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  .about-orbit { transform-box: fill-box; transform-origin: center; animation: about-revolve 64s linear infinite paused; }
+  .about[data-active="true"] .about-orbit { animation-play-state: running; }
+  .about[data-entered="true"] .about-body { animation: about-enter .6s ease-out; }
+  @keyframes about-revolve { to { transform: rotate(1turn); } }
+  @keyframes about-enter { from { opacity: .55; transform: translateY(10px); } }
+}

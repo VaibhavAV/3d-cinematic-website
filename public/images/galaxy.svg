@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-500 -500 1000 1000">
+ <defs>
+  <radialGradient id="halo">
+   <stop stop-color="#ebffff"/>
+   <stop offset=".13" stop-color="#72efff" stop-opacity=".95"/>
+   <stop offset=".35" stop-color="#227aff" stop-opacity=".54"/>
+   <stop offset=".72" stop-color="#732dff" stop-opacity=".21"/>
+   <stop offset="1" stop-color="#491fff" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="ice">
+   <stop stop-color="white"/>
+   <stop offset=".18" stop-color="#c5ffff"/>
+   <stop offset=".45" stop-color="#36dbff"/>
+   <stop offset=".74" stop-color="#547bff"/>
+   <stop offset=".92" stop-color="#b16aff" stop-opacity=".6"/>
+   <stop offset="1" stop-color="#743fff" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="light" href="#ice" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="430"/>
+  <path id="lane" d="M-26 -18L-23 -23L-20 -28L-16 -32L-11 -36L-6 -40L1 -42L8 -43L15 -43L23 -42L31 -40L39 -36L46 -31L53 -25L59 -17L64 -7L67 3L69 14L69 26L67 39L63 51L56 63L48 75L37 86L24 95L9 102L-8 107L-26 109L-45 109L-65 105L-85 98L-104 87L-122 73L-139 55L-153 34L-164 10L-171 -17L-174 -47L-172 -77L-165 -109L-153 -140L-135 -170L-111 -199L-82 -224L-47 -246L-8 -262L36 -273L83 -276L132 -272L182 -259L231 -238L279 -208L323 -168L363 -120L396 -64L420 0"/>
+  <g id="arm" fill="none" stroke="url(#light)" stroke-linejoin="round" stroke-linecap="round">
+   <use href="#lane" stroke-width="65" opacity=".09"/>
+   <use href="#lane" stroke-width="31" opacity=".14"/>
+   <use href="#lane" stroke-width="10" opacity=".55"/>
+   <use href="#lane" stroke-width="2" transform="rotate(4)"/>
+   <use href="#lane" stroke-width="4" stroke-dasharray=".2 6 .1 12 .3 4" transform="rotate(-5)"/>
+   <path stroke-width="3" d="M-25 -17h.1M-74 110h.1M410 -23h.1M-83 100h.1M339 -174h.1M-49 117h.1M66 26h.1M293 -208h.1M-78 -227h.1M-152 -147h.1M-2 121h.1M397 130h.1M8 -252h.1M-160 36h.1M-167 -2h.1M25 -44h.1M-181 -100h.1M52 -19h.1M64 9h.1M101 -286h.1M417 -31h.1M-167 -82h.1M-11 99h.1M65 -21h.1M-1 -279h.1M-145 -175h.1M414 2h.1M-119 61h.1M-116 -177h.1M-121 -174h.1M309 -141h.1M-14 -247h.1M-130 75h.1M-143 -146h.1M42 -34h.1M-21 -26h.1M-154 -135h.1M-179 -81h.1M-74 101h.1M355 -172h.1M249 -246h.1M-175 -63h.1M-181 -28h.1M-155 45h.1M-141 58h.1M-125 65h.1M121 -262h.1M72 33h.1M-136 54h.1M183 -254h.1M-155 -157h.1M-178 -40h.1M-137 74h.1M95 -300h.1M-166 21h.1M369 -6h.1M226 -254h.1M-41 99h.1M413 -26h.1M102 -275h.1M220 -197h.1M75 31h.1M-108 -216h.1M41 81h.1M-37 108h.1M-143 -127h.1M-112 -173h.1M-161 -153h.1M170 -275h.1M-28 -265h.1M-56 102h.1M7 -283h.1M16 -275h.1M172 -296h.1M-93 -187h.1M-114 -210h.1M-176 -31h.1M-151 -96h.1M345 -175h.1M163 -270h.1M-7 -38h.1M356 -110h.1M401 -61h.1M254 -277h.1M-138 -168h.1M-43 -238h.1M14 -272h.1M305 -160h.1M64 7h.1M397 -92h.1M416 22h.1M-140 53h.1M120 -248h.1M279 -230h.1M27 -45h.1M-139 -140h.1M-79 96h.1M69 -265h.1M214 -272h.1M25 -286h.1M-55 112h.1M-60 -259h.1M-106 -214h.1M316 -235h.1M-116 65h.1M-113 -206h.1M-179 16h.1M-181 9h.1M9 -297h.1M117 -280h.1M340 -146h.1M254 -210h.1M152 -276h.1M34 -287h.1M-37 -256h.1M85 -283h.1M-107 -200h.1M267 -198h.1M-187 -67h.1M-111 -169h.1M306 -176h.1M-20 -25h.1M-13 106h.1M-192 -70h.1M-154 -9h.1M132 -269h.1M-132 -163h.1M-56 101h.1M4 104h.1M-154 -70h.1M324 -190h.1M-112 74h.1M292 -185h.1M37 -41h.1M160 -248h.1M216 -251h.1M213 -276h.1M-163 -49h.1M-113 74h.1M161 -271h.1M77 19h.1M311 -177h.1M-30 -16h.1M-118 64h.1M-160 -105h.1M53 -23h.1M301 -205h.1M10 -43h.1M-120 -188h.1M384 -16h.1M-145 -182h.1M52 -23h.1M388 -21h.1M272 -221h.1M-111 79h.1M411 -25h.1M379 -26h.1M396 -104h.1M42 88h.1M327 -173h.1M-7 105h.1M-172 -39h.1M-30 116h.1M-146 26h.1M-59 100h.1M-91 -217h.1M77 -264h.1M33 -263h.1M-155 -121h.1M122 -281h.1M-85 94h.1M62 -7h.1M388 -58h.1M-100 82h.1M-150 -123h.1M25 -39h.1M153 -274h.1M-13 106h.1M-23 -233h.1M-4 109h.1M163 -276h.1M-87 -199h.1M402 -71h.1M263 -245h.1M-159 35h.1M-8 111h.1M298 -218h.1M145 -269h.1M-179 -60h.1M67 59h.1M-60 107h.1M55 -26h.1M243 -229h.1M57 60h.1M345 -118h.1M59 -269h.1M-1 104h.1M-48 -257h.1M53 -292h.1M320 -156h.1M373 -87h.1M-54 101h.1M-10 -38h.1M192 -253h.1M309 -122h.1M364 -100h.1M-145 51h.1M21 -42h.1M419 -10h.1M341 -116h.1M148 -285h.1M398 -49h.1M100 -295h.1M-89 81h.1M-37 -285h.1M-64 109h.1M142 -262h.1M-74 -224h.1M5 -272h.1M396 33h.1M184 -245h.1M-160 18h.1M-1 101h.1M368 -113h.1M390 -115h.1"/>
+  </g>
+  <path id="star" fill="#dafaff" d="M0-16Q1-1 12 0Q1 1 0 16Q-1 1-12 0Q-1-1 0-16"/>
+ </defs>
+ <circle r="475" fill="url(#halo)" opacity=".54"/>
+ <path stroke="#badfff" stroke-width="2.4" stroke-linecap="round" opacity=".8" d="M148 26h.1M62 -10h.1M31 -227h.1M411 126h.1M0 129h.1M-343 -275h.1M-194 139h.1M-313 -272h.1M406 -9h.1M-160 24h.1M-138 220h.1M49 32h.1M-58 -81h.1M30 -103h.1M-4 -37h.1M-199 271h.1M-29 -139h.1M130 230h.1M-433 92h.1M-90 303h.1M281 165h.1M169 94h.1M-71 369h.1M-284 -96h.1M-104 287h.1M179 161h.1M180 250h.1M-388 165h.1M-330 149h.1M-389 -103h.1M-203 135h.1M-290 322h.1M106 -93h.1M-267 -258h.1M187 262h.1M368 82h.1M-378 -148h.1M82 265h.1M-235 -101h.1M-26 -117h.1M-5 21h.1M-186 10h.1M-162 284h.1M143 301h.1M-198 -42h.1M-313 47h.1M85 408h.1M-222 374h.1M-92 84h.1M116 -306h.1M-171 407h.1M-338 158h.1M157 -382h.1M-343 177h.1M-128 -201h.1M342 303h.1M-163 382h.1M260 -86h.1M92 321h.1M-284 -261h.1M-231 356h.1M185 51h.1M-21 -259h.1M169 411h.1M-366 -43h.1M-208 306h.1M128 68h.1M-200 -246h.1M-267 62h.1M143 435h.1M109 438h.1M180 -93h.1M51 -101h.1M367 246h.1M33 -403h.1M311 101h.1M-184 -194h.1M132 -118h.1M-112 -232h.1M291 -232h.1M-3 -302h.1M385 181h.1M327 281h.1M217 26h.1M7 -113h.1M-403 220h.1M-383 250h.1M183 309h.1M185 112h.1M275 22h.1M127 -48h.1M237 -111h.1M349 295h.1M-154 -119h.1M-125 -118h.1M156 -234h.1M174 14h.1M309 11h.1M-240 99h.1M10 227h.1M-194 11h.1M150 323h.1M293 110h.1M203 49h.1M137 184h.1M-173 375h.1"/>
+ <g transform="rotate(-28) scale(1 .64)">
+  <circle r="480" opacity=".58" fill="url(#halo)"/>
+  <use href="#arm"/>
+  <use href="#arm" transform="rotate(180)"/>
+  <use href="#arm" transform="rotate(67) scale(.8)" opacity=".46"/>
+  <use href="#arm" transform="rotate(238) scale(.83)" opacity=".5"/>
+  <circle r="160" fill="url(#halo)"/>
+  <ellipse rx="250" ry="9" fill="url(#halo)"/>
+ </g>
+ <circle r="91" fill="url(#halo)"/>
+ <circle r="42" fill="url(#ice)"/>
+ <circle r="12" fill="white"/>
+ <use href="#star" x="236" y="-205"/>
+ <use href="#star" x="-289" y="95"/>
+ <use href="#star" transform="translate(167 239) scale(.6)"/>
+ <use href="#star" transform="translate(-170 -283) scale(.55)"/>
+</svg>
