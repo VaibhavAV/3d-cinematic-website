@@ -1,0 +1,188 @@
+/* Shared atmosphere and viewport-sized particle field. */
+.cosmic-sections {
+  --cosmic-midnight: #080d1b;
+  --ambient-teal: #17403c80;
+  --ambient-secondary: #30244e70;
+  --particle-white: #e6f5f8;
+  --particle-teal: #8bd5cd;
+  --grid-ink: #91c9cb10;
+  --panel-edge: #334350;
+  --panel-shadow: #00000038;
+  --panel-sheen: #203c3b45;
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(180deg, var(--surface-page), var(--cosmic-midnight) 9%, var(--cosmic-midnight) 91%, var(--surface-page));
+}
+[data-theme="light"] .cosmic-sections {
+  --cosmic-midnight: #f3efe7;
+  --ambient-teal: #8eaa9945;
+  --ambient-secondary: #cbb58b45;
+  --particle-white: #ae8e5b;
+  --particle-teal: #669a8d;
+  --grid-ink: #416d6310;
+  --panel-edge: #d1c9bb;
+  --panel-shadow: #51452c19;
+  --panel-sheen: #dbe8de80;
+}
+/* Keep native scrolling while allowing the sticky particle field to follow it. */
+#root > .overflow-x-hidden { overflow-x: clip; }
+
+:root .cosmic-sections > :is(.capabilities, .services, .about, .process, .faq, .contact) {
+  position: relative;
+  z-index: 1;
+  border-block-color: transparent;
+  background: none;
+}
+:root .cosmic-sections > .services {
+  background: radial-gradient(ellipse at 16% 50%, var(--ambient-teal), transparent 65%), radial-gradient(ellipse at 86% 54%, var(--ambient-secondary), transparent 58%);
+}
+:root .cosmic-sections > .about {
+  background: radial-gradient(ellipse at 70% 50%, var(--ambient-secondary), transparent 67%);
+}
+:root .cosmic-sections > .process {
+  background: radial-gradient(ellipse at 45% 52%, var(--ambient-teal), transparent 64%), radial-gradient(ellipse at 86% 54%, var(--ambient-secondary), transparent 56%);
+}
+:root .cosmic-sections > .contact {
+  background: radial-gradient(ellipse at 18% 49%, var(--ambient-teal), transparent 64%),
+    radial-gradient(ellipse at 82% 62%, var(--ambient-secondary), transparent 60%);
+}
+.about::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(var(--grid-ink) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-ink) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, #000 12%, transparent 72%);
+}
+.cosmic-particles {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.cosmic-particles span {
+  --size: 2px;
+  --brightness: .54;
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--particle-white);
+  opacity: var(--brightness);
+}
+.cosmic-particles span:nth-child(3n) {
+  --size: 1px;
+  --brightness: .36;
+}
+.cosmic-particles span:nth-child(4n) {
+  --size: 3px;
+  --brightness: .49;
+  background: var(--particle-teal);
+}
+.cosmic-particles span:nth-child(5n) {
+  --brightness: .72;
+  background: var(--particle-teal);
+}
+.cosmic-particles span:nth-child(7n + 4) {
+  box-shadow: 0 0 3px var(--particle-teal);
+}
+.cosmic-sections .svc-panel,
+.cosmic-sections .contact-form,
+.cosmic-sections .faq-item {
+  border-color: var(--panel-edge);
+  box-shadow: 0 8px 24px var(--panel-shadow), inset 0 1px 0 var(--panel-sheen);
+}
+.cosmic-sections .svc-panel {
+  background: radial-gradient(ellipse at 50% 0%, var(--tint), transparent 76%), var(--card-base);
+}
+:root .cosmic-sections .contact-form,
+:root .cosmic-sections .faq-item {
+  background: linear-gradient(145deg, var(--panel-sheen), transparent 70%), var(--surface-raised);
+}
+:root .cosmic-sections .faq-item[data-open="true"] {
+  border-color: var(--accent-cyan);
+}
+.cosmic-sections .contact-form:focus-within {
+  border-color: var(--form-focus);
+}
+/* Reduce section breathing room while preserving the existing content layouts. */
+:root .cosmic-sections > .capabilities {
+  padding-block: 1.15rem 1.64rem;
+}
+:root .cosmic-sections > .services {
+  padding-block: clamp(1.64rem, 3.28vh, 2.46rem);
+}
+:root .cosmic-sections > .about {
+  padding-block: clamp(1.64rem, 4.1vh, 3.28rem);
+}
+:root .cosmic-sections > .process {
+  padding-block: clamp(2.05rem, 4.92vh, 3.69rem);
+}
+:root .cosmic-sections > :is(.faq, .contact) {
+  padding-block: clamp(1.64rem, 3.28vh, 2.87rem);
+}
+@media (min-width: 768px) {
+  :root .cosmic-sections > .about {
+    min-height: calc((100svh - var(--nav-offset)) * .82);
+  }
+}
+@media (min-width: 960px) {
+  :root .cosmic-sections > .process {
+    min-height: calc((100svh - var(--nav-offset)) * .82);
+  }
+}
+@media (min-width: 1024px) {
+  :root .cosmic-sections > :is(.faq, .contact) {
+    min-height: calc((100svh - var(--nav-offset)) * .82);
+  }
+}
+@media (min-width: 1100px) {
+  :root .cosmic-sections > .services {
+    min-height: calc((100svh - var(--nav-offset)) * .82);
+  }
+}
+.site-footer {
+  padding-top: clamp(2.05rem, 4.1vw, 3.28rem);
+  background: linear-gradient(var(--surface-page), var(--galaxy-deeper));
+}
+.site-footer::before { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .cosmic-sections .svc-panel:hover {
+    border-color: var(--ink);
+    box-shadow: 0 12px 28px var(--panel-shadow), inset 0 1px 0 var(--ink);
+  }
+  .cosmic-sections .faq-item:hover {
+    border-color: var(--accent-cyan);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-cosmic-entered] {
+    animation: cosmic-arrive 650ms var(--ease-out) both;
+    animation-delay: calc(var(--reveal-order, 0) * 65ms);
+  }
+  [data-cosmic-entered]:focus-within { animation: none; }
+  @keyframes cosmic-arrive {
+    from { opacity: .15; translate: 0 20px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  @media (min-width: 768px) and (pointer: fine) {
+    .cosmic-particles span {
+      animation: cosmic-drift 38s ease-in-out var(--phase) infinite paused;
+    }
+    .cosmic-sections[data-particles-active="true"] .cosmic-particles span {
+      animation-play-state: running;
+    }
+    @keyframes cosmic-drift {
+      0%, 100% { transform: translateY(0); opacity: var(--brightness); }
+      50% { transform: translateY(-12px); opacity: calc(var(--brightness) * .55); }
+    }
+  }
+}

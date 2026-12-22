@@ -26,21 +26,47 @@ export const Navbar = () => {
   useEffect(() => {
     const sections = [...document.querySelectorAll<HTMLElement>('main section[id]')]
     let frame = 0
+    let sectionTops: number[] = []
+    let marker = 0
+    let previousCompact = false
+    let previousActive = '#home'
+
     const update = () => {
       frame = 0
-      setCompact(window.scrollY > 48)
-      const marker = Math.min(window.innerHeight * .35, 240)
-      const current = sections.filter(section => section.getBoundingClientRect().top <= marker).at(-1)
-      setActive(current ? '#' + current.id : '#home')
+      const scrollY = window.scrollY
+      const compact = scrollY > 48
+      const index = sectionTops.findLastIndex(top => top <= scrollY + marker)
+      const active = index >= 0 ? '#' + sections[index].id : '#home'
+
+      if (compact !== previousCompact) {
+        previousCompact = compact
+        setCompact(compact)
+      }
+      if (active !== previousActive) {
+        previousActive = active
+        setActive(active)
+      }
     }
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update) }
+    const measure = () => {
+      const scrollY = window.scrollY
+      marker = Math.min(window.innerHeight * .35, 240)
+      sectionTops = sections.map(section => section.getBoundingClientRect().top + scrollY)
+      schedule()
+    }
+    const resizeObserver = new ResizeObserver(measure)
+    const main = document.querySelector('main')
+    if (main) resizeObserver.observe(main)
+    sections.forEach(section => resizeObserver.observe(section))
     window.addEventListener('scroll', schedule, { passive: true })
-    window.addEventListener('resize', schedule)
-    update()
+    window.addEventListener('resize', measure)
+    measure()
+
     return () => {
       cancelAnimationFrame(frame)
+      resizeObserver.disconnect()
       window.removeEventListener('scroll', schedule)
-      window.removeEventListener('resize', schedule)
+      window.removeEventListener('resize', measure)
     }
   }, [])
 

@@ -10,6 +10,7 @@ import { About } from './components/About'
 import { Services } from './components/Services'
 import { Hero } from './components/Hero'
 import { Navbar } from './components/Navbar'
+import { CosmicSections } from './components/CosmicSections'
 
 export default function App() {
   return (
@@ -18,12 +19,14 @@ export default function App() {
 
       <main>
         <Hero />
-        <DigitalCapabilities />
-        <Services />
-        <About />
-        <Process />
-        <FAQ />
-        <Contact />
+        <CosmicSections>
+          <DigitalCapabilities />
+          <Services />
+          <About />
+          <Process />
+          <FAQ />
+          <Contact />
+        </CosmicSections>
       </main>
       <Footer />
     </div>

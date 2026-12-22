@@ -11,10 +11,10 @@
   background: radial-gradient(ellipse at 50% 58%, #10132b 0%, transparent 65%), var(--galaxy-dark);
 }
 [data-theme="light"] .process {
-  --node-highlight: #fff;
-  --node-surface: #e5edf8;
-  --node-rim: #bfccdf;
-  --node-shadow: #283a571a;
+  --node-highlight: var(--surface-raised);
+  --node-surface: var(--galaxy-deeper);
+  --node-rim: var(--border-subtle);
+  --node-shadow: #302b201a;
 }
 .process:focus-visible { outline: 2px solid var(--cosmic-primary); outline-offset: -3px; }
 .process-header { text-align: center; }
@@ -92,7 +92,7 @@
   .process-journey li[data-entered] .process-copy {
     animation: process-copy-arrive var(--motion-reveal) var(--ease-out) calc(var(--sequence-step) * var(--motion-sequence) + var(--motion-stagger)) both;
   }
-  @keyframes process-copy-arrive { from { opacity: .94; transform: translateY(5px); } }
+  @keyframes process-copy-arrive { from { opacity: .15; transform: translateY(20px); } }
   @media (max-width: 959px) {
     .process-journey li[data-entered] { --sequence-step: 0; }
   }

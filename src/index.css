@@ -110,20 +110,30 @@ body {
 .hero {
   --nav-height: 105px;
   position: relative;
+  background: var(--surface-page);
+}
+
+.hero-scene {
+  position: relative;
+  isolation: isolate;
   padding-top: var(--nav-height);
   overflow: hidden;
-  background: radial-gradient(ellipse at 20% 35%, #101431, transparent 60%), var(--surface-page);
+  /* A static backdrop avoids repainting a viewport-sized atmospheric layer. */
+  background: radial-gradient(ellipse at 20% 35%, #101431, transparent 60%),
+              radial-gradient(ellipse at 75% 55%, #171c3b, transparent 58%),
+              var(--surface-page);
 }
 
 .hero-grid {
   min-height: calc(100svh - var(--nav-height));
-  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  column-gap: clamp(12px, 1.5vw, 22px);
   padding-block: 1rem;
 }
 
 .hero-copy {
   position: relative;
-  z-index: 1;
+  z-index: 3;
   display: grid;
   gap: clamp(14px, 2.6svh, 28px);
 }
@@ -138,33 +148,23 @@ body {
 .hero-copy h1 span { color: #9eeaff; }
 .hero-actions { flex-wrap: wrap; }
 .hero-sky {
+  --sky-height: min(76svh, 55vw, 740px);
   position: relative;
-  height: min(76svh, 55vw, 740px);
-  background: radial-gradient(ellipse, #094d854d, transparent 65%),
-              radial-gradient(ellipse at 60% 55%, #6224cb35, transparent 60%);
+  height: var(--sky-height);
 }
 
-.hero-sky img {
+.hero-sky :is(img, video) {
   position: absolute;
-  inset: 0;
+  inset: -9% -6%;
   margin: auto;
-  width: 112%;
-  left: -6%;
-  max-width: none;
-  height: 118%;
-  top: -9%;
+  width: auto;
+  height: auto;
+  max-width: 112%;
+  max-height: 118%;
   object-fit: contain;
 }
 
-.hero-cue { position: absolute; bottom: 12px; left: 49%; color: #a3add4; }
-
-@keyframes galaxy-drift { to { transform: translateY(-3px) scale(1.012) rotate(.45deg); } }
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-sky img {
-    animation: galaxy-drift 24s ease-in-out infinite alternate;
-  }
-}
+.hero-cue { position: absolute; z-index: 3; bottom: 12px; left: 49%; color: #a3add4; }
 
 @media (max-width: 1023px) {
   .hero { --nav-height: 89px; }
@@ -175,7 +175,7 @@ body {
 }
 
 @media (max-width: 768px) {
-  .hero-grid { grid-template-columns: 100%; grid-template-rows: auto 1fr; }
+  .hero-grid { grid-template-columns: 100%; grid-template-rows: auto 1fr; column-gap: 0; }
   .hero-copy { gap: 14px; }
   .hero-copy h1 { font-size: clamp(1.75rem, 8vw, 3rem); }
   .hero-sky { height: 100%; min-height: 145px; }
@@ -331,38 +331,166 @@ body {
 .stagger > *:nth-child(8) { animation-delay: 0.7s; }
 .stagger > *:nth-child(9) { animation-delay: 0.8s; }
 .stagger > *:nth-child(10) { animation-delay: 0.9s; }
-.hero:not([data-motion="active"]) :is(.hero-sky img, .hero-cue) {
-  animation-play-state: paused;
+
+/* The animated media bounds are smaller than the sky's layout area. */
+.hero-galaxy-motion {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
 }
-@media (prefers-reduced-motion: reduce) {
-  .hero .hero-cue { animation: none; }
+@media (min-width: 769px) {
+  .hero-sky { display: grid; place-items: center; }
+  .hero-galaxy-motion {
+    position: relative;
+    inset: auto;
+    width: min(112%, calc(var(--sky-height) * 1.77));
+    aspect-ratio: 3 / 2;
+  }
+  .hero-galaxy-motion :is(img, video) {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+  }
 }
-/* Keep the approved composition; scroll depth is isolated from the image drift. */
-.hero-sky picture { display: block; position: absolute; inset: 0; }
+.hero-foreground { display: none; }
+.hero-foreground, .hero-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hero-foreground { z-index: 2; }
+.hero-stars span {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: var(--hero-star, #a8d8f6);
+  opacity: .55;
+}
+.hero-stars--near span {
+  width: 3px;
+  height: 3px;
+  background: var(--hero-star-near, #dbedff);
+  box-shadow: 0 0 5px var(--hero-star, #a8d8f6);
+}
+.hero-stars--far span:nth-child(1) { left: 47%; top: 22%; }
+.hero-stars--far span:nth-child(2) { left: 69%; top: 17%; }
+.hero-stars--far span:nth-child(3) { left: 88%; top: 37%; }
+.hero-stars--far span:nth-child(4) { left: 77%; top: 78%; }
+.hero-stars--near span:nth-child(1) { left: 55%; top: 69%; }
+.hero-stars--near span:nth-child(2) { left: 83%; top: 22%; }
+.hero-stars--near span:nth-child(3) { left: 93%; top: 63%; }
+.hero-stars--near span:nth-child(4) { left: 63%; top: 88%; }
+
+/* Only the active theme poster or the ready video is visible. */
+.hero-poster--light, [data-theme="light"] .hero-poster--dark { display: none; }
+[data-theme="light"] .hero-poster--light { display: block; }
+.hero-sky video { visibility: hidden; pointer-events: none; }
+/* Blend one bounded media surface, leaving the decoded video texture untransformed. */
+:root:not([data-theme="light"]) .hero[data-motion="active"] .hero-galaxy-motion:has(video[data-ready="true"]) {
+  mix-blend-mode: screen;
+}
+.hero[data-motion="active"] .hero-sky video[data-ready="true"] { visibility: visible; }
+.hero[data-motion="active"] .hero-galaxy-motion:has(video[data-ready="true"]) img { display: none; }
+
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-foreground { display: block; }
+  .hero-stars--near span { opacity: .65; }
+  .hero-stars--far span { opacity: .4; }
+}
+/* Native scroll timelines keep motion reversible and avoid per-frame JS work. */
+
 @supports (animation-timeline: scroll(root block)) {
   @media (prefers-reduced-motion: no-preference) {
-
-    .hero .hero-sky picture {
-      animation: hero-scroll-depth auto linear both;
+    .hero { --hero-travel: 90svh; }
+    .hero-copy, .hero-galaxy-motion, .hero-cue {
+      animation-duration: auto;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
       animation-timeline: scroll(root block);
-      animation-range: 0px 100svh;
+      animation-range: 0px var(--hero-travel);
     }
-    @keyframes hero-scroll-depth {
-      from { transform: translateY(0) scale(1); }
-      to { transform: translateY(24px) scale(1.035); }
+    .hero-copy { animation-name: hero-copy-fade; }
+    .hero-galaxy-motion { animation-name: hero-galaxy-mobile; }
+    .hero-cue { animation-name: hero-cue-fade; }
+    .hero-copy:focus-within { animation-name: none; opacity: 1; pointer-events: auto; }
+    .hero:has(.hero-copy :focus-visible) .hero-galaxy-motion { animation-name: none; }
+    .hero[data-copy-hidden="true"] .hero-copy:not(:focus-within) { pointer-events: none; }
+
+    @keyframes hero-copy-fade {
+      0% { opacity: 1; transform: none; }
+      9% { opacity: 1; }
+      25% { opacity: 0; transform: translateY(-12px); }
+      100% { opacity: 0; transform: translateY(-12px); }
+    }
+    @keyframes hero-galaxy-mobile {
+      0% { opacity: 1; transform: none; }
+      25% { opacity: 1; transform: none; }
+      45% { opacity: 1; transform: translateY(3svh) scale(1.12); }
+      100% { opacity: 0; transform: translateY(10svh) scale(1.25); }
+    }
+    @keyframes hero-cue-fade {
+      0% { opacity: 1; }
+      18%, 100% { opacity: 0; }
     }
   }
-  @media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
-    @keyframes hero-scroll-depth-mobile {
-      from { transform: translateY(0) scale(1); }
-      to { transform: translateY(10px) scale(1.015); }
+
+  @media (min-width: 769px) and (min-height: 651px) and (prefers-reduced-motion: no-preference) {
+    /* Keep horizontal clipping without creating a competing sticky scroll container. */
+    #root > .overflow-x-hidden { overflow-x: clip; }
+    .hero {
+      min-height: 145svh;
+      --hero-travel: 130svh;
     }
-    .hero .hero-sky picture {
-      animation-name: hero-scroll-depth-mobile;
+    .hero-scene {
+      position: sticky;
+      top: 0;
+      min-height: 100svh;
+    }
+    .hero-scene::after {
+      content: '';
+      position: absolute;
+      z-index: 2;
+      inset: auto 0 0;
+      height: min(15svh, 120px);
+      background: linear-gradient(to bottom, transparent, var(--surface-page));
+      pointer-events: none;
+    }
+    .hero-galaxy-motion { animation-name: hero-galaxy-cinematic; }
+
+    .hero-stars {
+      animation-duration: auto;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+      animation-timeline: scroll(root block);
+      animation-range: 0px var(--hero-travel);
+    }
+    .hero-stars--far { animation-name: hero-stars-far; }
+    .hero-stars--near { animation-name: hero-stars-near; }
+
+    @keyframes hero-stars-far {
+      0% { opacity: 1; transform: none; }
+      65% { opacity: .8; transform: translate(-2%, 4svh); }
+      100% { opacity: 0; transform: translate(-3%, 9svh); }
+    }
+    @keyframes hero-stars-near {
+      0% { opacity: 1; transform: none; }
+      65% { opacity: .9; transform: translate(-5%, 11svh) scale(1.05); }
+      100% { opacity: 0; transform: translate(-7%, 20svh) scale(1.1); }
+    }
+
+    @keyframes hero-galaxy-cinematic {
+      0% { opacity: 1; transform: none; }
+      25% { opacity: 1; transform: translate(1%, 1svh) scale(1.03); }
+      42% { opacity: 1; transform: translate(-37%, 4svh) scale(1.35); }
+      64% { opacity: .6; transform: translate(-39%, 12svh) scale(1.58); }
+      100% { opacity: 0; transform: translate(-39%, 24svh) scale(1.8); }
     }
   }
 }
-
 @media (prefers-reduced-motion: no-preference) {
   .hero-actions a,
   .capabilities button {

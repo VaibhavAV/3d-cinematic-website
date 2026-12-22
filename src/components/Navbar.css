@@ -6,9 +6,9 @@
   pointer-events: auto; margin-inline: auto; max-width: 76rem;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 10px 18px; border: 1px solid var(--nav-border); border-radius: 24px;
-  background: var(--nav-glass); backdrop-filter: blur(12px);
+  background: var(--nav-glass);
   box-shadow: var(--nav-shadow);
-  transition: padding var(--motion-normal) var(--ease-out), max-width var(--motion-normal) var(--ease-out), background-color var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out);
+  transition: background-color var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out);
 }
 .floating-nav[data-compact="true"] .floating-nav-inner { max-width: 70rem; padding-block: 6px; }
 .nav-brand { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; color: var(--text-primary); font: 700 1.2rem/1 var(--font-display); letter-spacing: -.045em; }

@@ -10,10 +10,10 @@
   background: radial-gradient(ellipse at 20% 65%, #12192e, transparent 54%), var(--galaxy-dark);
 }
 [data-theme="light"] .contact {
-  --form-edge: #8193a8;
-  --form-fill: #f8fafd;
+  --form-edge: #8b8173;
+  --form-fill: var(--theme-input);
   --form-focus: var(--action-primary);
-  --form-shadow: #293a511a;
+  --form-shadow: #302b201a;
 }
 .contact:focus-visible { outline: 2px solid var(--cosmic-primary); outline-offset: -3px; }
 .contact-header { max-width: 70rem; margin: 0 auto clamp(1.25rem, 3vh, 2rem); text-align: center; }
@@ -52,6 +52,6 @@
 @media (prefers-reduced-motion: no-preference) {
   .contact[data-entered] .contact-intro { animation: contact-enter var(--motion-reveal) var(--ease-out); }
   .contact :is(input, textarea, button) { transition: background-color var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out), opacity var(--motion-fast) var(--ease-out), box-shadow var(--motion-normal) var(--ease-out), scale var(--motion-fast) var(--ease-out); }
-  @keyframes contact-enter { from { opacity: .94; transform: translateY(8px); } }
+  @keyframes contact-enter { from { opacity: .15; transform: translateY(20px); } }
 }
 @media (hover: hover) { .contact-chips button:hover { border-color: var(--form-focus); } .contact-submit:not(:disabled):hover { box-shadow: 0 5px 18px color-mix(in srgb, var(--action-primary) 25%, transparent); } }
